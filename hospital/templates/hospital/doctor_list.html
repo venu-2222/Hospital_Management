@@ -1,0 +1,46 @@
+{% extends "hospital/base.html" %}
+{% block title %}Doctors | Hospital Portal{% endblock %}
+{% block content %}
+<h2 class="mb-4"><i class="bi bi-person-badge"></i> Our Doctors</h2>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-8">
+        <input type="text" id="doctorSearch" class="form-control form-control-lg" placeholder="Search by name or specialization..." value="{{ query }}">
+    </div>
+    <div class="col-md-4">
+        <select id="departmentFilter" class="form-select form-select-lg">
+            <option value="">All Departments</option>
+            {% for code, label in departments %}
+                <option value="{{ code }}" {% if code == selected_department %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+    </div>
+</div>
+
+<div id="doctorResults" class="row g-4">
+    {% for doctor in doctors %}
+    <div class="col-md-4 doctor-card">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Dr. {{ doctor.name }}</h5>
+                <span class="badge bg-primary mb-2">{{ doctor.get_department_display }}</span>
+                <p class="card-text text-muted">{{ doctor.specialization }}</p>
+                <p class="mb-1"><strong>Fee:</strong> ₹{{ doctor.consultation_fee }}</p>
+                <p class="mb-3"><strong>Available:</strong> {{ doctor.available_days_list|join:", " }}</p>
+                <a href="{% url 'book_appointment_doctor' doctor.id %}" class="btn btn-primary w-100">Book Appointment</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p class="text-muted">No doctors found.</p>
+    {% endfor %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    initDoctorSearch('{% url "doctor_search_ajax" %}');
+});
+</script>
+{% endblock %}

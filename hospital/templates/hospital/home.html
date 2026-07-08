@@ -1,0 +1,42 @@
+{% extends "hospital/base.html" %}
+{% block title %}Home | Hospital Portal{% endblock %}
+{% block content %}
+<div class="p-5 mb-4 bg-primary bg-gradient text-white rounded-3 shadow">
+    <h1 class="display-5 fw-bold">Welcome to the Hospital Appointment Portal</h1>
+    <p class="col-md-8 fs-5">Book consultations with our doctors, track your appointment status, and manage your healthcare visits — all in one place.</p>
+    <a href="{% url 'book_appointment' %}" class="btn btn-light btn-lg mt-2">Book an Appointment</a>
+    <a href="{% url 'doctor_list' %}" class="btn btn-outline-light btn-lg mt-2">Browse Doctors</a>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-6">
+        <div class="card text-center shadow-sm h-100">
+            <div class="card-body">
+                <i class="bi bi-person-badge display-4 text-primary"></i>
+                <h2 class="card-title mt-2">{{ doctors_count }}</h2>
+                <p class="card-text text-muted">Active Doctors</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card text-center shadow-sm h-100">
+            <div class="card-body">
+                <i class="bi bi-calendar-check display-4 text-success"></i>
+                <h2 class="card-title mt-2">{{ appointments_count }}</h2>
+                <p class="card-text text-muted">Appointments Managed</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h5 class="card-title">Departments</h5>
+        <div class="d-flex flex-wrap gap-2 mt-3">
+            {% for code, label in departments %}
+                <a href="{% url 'doctor_list' %}?department={{ code }}" class="badge bg-secondary text-decoration-none p-2">{{ label }}</a>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

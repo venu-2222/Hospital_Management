@@ -1,0 +1,44 @@
+{% extends "hospital/base.html" %}
+{% block title %}Manage Doctors | Hospital Portal{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-person-badge"></i> Manage Doctors</h2>
+    <a href="{% url 'doctor_add' %}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Add Doctor</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-bordered align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Name</th><th>Department</th><th>Specialization</th><th>Fee</th><th>Active</th><th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for doctor in doctors %}
+            <tr>
+                <td>Dr. {{ doctor.name }}</td>
+                <td>{{ doctor.get_department_display }}</td>
+                <td>{{ doctor.specialization }}</td>
+                <td>₹{{ doctor.consultation_fee }}</td>
+                <td>
+                    {% if doctor.is_active %}
+                        <span class="badge bg-success">Active</span>
+                    {% else %}
+                        <span class="badge bg-secondary">Inactive</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <div class="btn-group btn-group-sm">
+                        <a href="{% url 'doctor_edit' doctor.id %}" class="btn btn-outline-primary">Edit</a>
+                        <a href="{% url 'doctor_schedule' doctor.id %}" class="btn btn-outline-success">Working Hours</a>
+                        <a href="{% url 'doctor_delete' doctor.id %}" class="btn btn-outline-danger">Delete</a>
+                    </div>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="6" class="text-center text-muted">No doctors added yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

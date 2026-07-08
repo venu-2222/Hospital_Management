@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: hospital-appointment-portal
+    runtime: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt && python manage.py collectstatic --no-input"
+    startCommand: "python manage.py migrate && python create_superuser.py && gunicorn myproject.wsgi:application"
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: RENDER
+        value: "True"
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_EMAIL
+        value: admin@hospital.com
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: WEB_CONCURRENCY
+        value: "2"

@@ -1,0 +1,66 @@
+{% extends "hospital/base.html" %}
+{% block title %}Working Hours | Dr. {{ doctor.name }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-clock-history"></i> Working Hours — Dr. {{ doctor.name }}</h2>
+    <a href="{% url 'manage_doctors' %}" class="btn btn-outline-secondary">Back to Doctors</a>
+</div>
+
+<p class="text-muted">
+    Only the time windows added below will ever be offered to patients for booking, and any slot that's
+    already booked on a given date is automatically excluded — patients only ever see genuinely free slots.
+</p>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <h5 class="card-title">Add a Working-Hours Window</h5>
+        <form method="post" class="row g-3 align-items-end">
+            {% csrf_token %}
+            <div class="col-md-4">
+                <label class="form-label">Day of Week</label>
+                {{ form.weekday }}
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Start Time</label>
+                {{ form.start_time }}
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">End Time</label>
+                {{ form.end_time }}
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100">Add</button>
+            </div>
+            {% if form.non_field_errors %}
+                <div class="col-12 text-danger small">{{ form.non_field_errors }}</div>
+            {% endif %}
+        </form>
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-bordered align-middle">
+        <thead class="table-light">
+            <tr><th>Day</th><th>Start</th><th>End</th><th>Hourly Slots Generated</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+            {% for entry in schedule %}
+            <tr>
+                <td>{{ entry.get_weekday_display }}</td>
+                <td>{{ entry.start_time }}</td>
+                <td>{{ entry.end_time }}</td>
+                <td><small class="text-muted">{{ entry.hourly_slots|join:", " }}</small></td>
+                <td>
+                    <form method="post" action="{% url 'doctor_timeslot_delete' doctor.id entry.id %}" class="d-inline">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Remove</button>
+                    </form>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5" class="text-center text-muted">No working hours set yet — this doctor won't show any bookable slots until you add some above.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

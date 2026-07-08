@@ -1,0 +1,21 @@
+{% extends "hospital/base.html" %}
+{% block title %}Delete Doctor | Hospital Portal{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-danger">
+            <div class="card-body">
+                <h4 class="card-title text-danger"><i class="bi bi-exclamation-triangle"></i> Delete Dr. {{ doctor.name }}?</h4>
+                <p>This will permanently remove this doctor and <strong>all of their appointments and working-hours schedule</strong>. This can't be undone.</p>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-danger">Yes, Delete</button>
+                        <a href="{% url 'manage_doctors' %}" class="btn btn-outline-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

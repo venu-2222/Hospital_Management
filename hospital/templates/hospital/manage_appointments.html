@@ -1,0 +1,51 @@
+{% extends "hospital/base.html" %}
+{% block title %}Manage Appointments | Hospital Portal{% endblock %}
+{% block content %}
+<h2 class="mb-4"><i class="bi bi-clipboard2-pulse"></i> Manage Appointments</h2>
+
+<div class="mb-3">
+    <div class="btn-group" role="group">
+        <a href="?" class="btn btn-outline-secondary {% if not status_filter %}active{% endif %}">All</a>
+        <a href="?status=pending" class="btn btn-outline-warning {% if status_filter == 'pending' %}active{% endif %}">Pending</a>
+        <a href="?status=confirmed" class="btn btn-outline-success {% if status_filter == 'confirmed' %}active{% endif %}">Confirmed</a>
+        <a href="?status=completed" class="btn btn-outline-dark {% if status_filter == 'completed' %}active{% endif %}">Completed</a>
+        <a href="?status=cancelled" class="btn btn-outline-danger {% if status_filter == 'cancelled' %}active{% endif %}">Cancelled</a>
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-bordered align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Patient</th><th>Phone</th><th>Doctor</th><th>Date</th><th>Slot</th><th>Status</th><th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for appt in appointments %}
+            <tr>
+                <td>{{ appt.patient_name }}</td>
+                <td>{{ appt.patient_phone }}</td>
+                <td>Dr. {{ appt.doctor.name }}</td>
+                <td>{{ appt.appointment_date }}</td>
+                <td>{{ appt.time_slot_display }}</td>
+                <td>
+                    {% if appt.status == 'pending' %}<span class="badge bg-warning text-dark">Pending</span>
+                    {% elif appt.status == 'confirmed' %}<span class="badge bg-success">Confirmed</span>
+                    {% elif appt.status == 'completed' %}<span class="badge bg-secondary">Completed</span>
+                    {% else %}<span class="badge bg-danger">Cancelled</span>{% endif %}
+                </td>
+                <td>
+                    <div class="btn-group btn-group-sm">
+                        <a href="{% url 'update_appointment_status' appt.id 'confirmed' %}" class="btn btn-outline-success">Confirm</a>
+                        <a href="{% url 'update_appointment_status' appt.id 'completed' %}" class="btn btn-outline-secondary">Complete</a>
+                        <a href="{% url 'update_appointment_status' appt.id 'cancelled' %}" class="btn btn-outline-danger">Cancel</a>
+                    </div>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="7" class="text-center text-muted">No appointments found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

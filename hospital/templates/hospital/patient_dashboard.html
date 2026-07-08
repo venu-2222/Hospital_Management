@@ -1,0 +1,69 @@
+{% extends "hospital/base.html" %}
+{% block title %}My Appointments | Hospital Portal{% endblock %}
+{% block content %}
+<h2 class="mb-4"><i class="bi bi-person-lines-fill"></i> My Appointments</h2>
+
+<form method="get" class="row g-2 mb-4">
+    <div class="col-md-8">
+        <input type="text" name="phone" class="form-control form-control-lg" placeholder="Enter your registered phone number" value="{{ phone }}" required>
+    </div>
+    <div class="col-md-4">
+        <button type="submit" class="btn btn-primary btn-lg w-100">View My Appointments</button>
+    </div>
+</form>
+
+{% if phone %}
+    <h4 class="mt-4">Upcoming Appointments</h4>
+    <div class="table-responsive mb-4">
+        <table class="table table-bordered align-middle">
+            <thead class="table-light">
+                <tr><th>Doctor</th><th>Date</th><th>Time Slot</th><th>Reason</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+                {% for appt in upcoming %}
+                <tr>
+                    <td>Dr. {{ appt.doctor.name }}</td>
+                    <td>{{ appt.appointment_date }}</td>
+                    <td>{{ appt.time_slot_display }}</td>
+                    <td>{{ appt.consultation_reason }}</td>
+                    <td>
+                        {% if appt.status == 'pending' %}<span class="badge bg-warning text-dark">Pending</span>
+                        {% elif appt.status == 'confirmed' %}<span class="badge bg-success">Confirmed</span>
+                        {% elif appt.status == 'completed' %}<span class="badge bg-secondary">Completed</span>
+                        {% else %}<span class="badge bg-danger">Cancelled</span>{% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5" class="text-muted text-center">No upcoming appointments found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <h4>Previous Appointments</h4>
+    <div class="table-responsive">
+        <table class="table table-bordered align-middle">
+            <thead class="table-light">
+                <tr><th>Doctor</th><th>Date</th><th>Time Slot</th><th>Reason</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+                {% for appt in previous %}
+                <tr>
+                    <td>Dr. {{ appt.doctor.name }}</td>
+                    <td>{{ appt.appointment_date }}</td>
+                    <td>{{ appt.time_slot_display }}</td>
+                    <td>{{ appt.consultation_reason }}</td>
+                    <td>
+                        {% if appt.status == 'completed' %}<span class="badge bg-secondary">Completed</span>
+                        {% elif appt.status == 'cancelled' %}<span class="badge bg-danger">Cancelled</span>
+                        {% else %}<span class="badge bg-warning text-dark">{{ appt.get_status_display }}</span>{% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5" class="text-muted text-center">No previous appointments found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endif %}
+{% endblock %}

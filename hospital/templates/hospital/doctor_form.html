@@ -1,0 +1,51 @@
+{% extends "hospital/base.html" %}
+{% block title %}{% if is_edit %}Edit Doctor{% else %}Add Doctor{% endif %} | Hospital Portal{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h3 class="card-title mb-4">
+                    {% if is_edit %}<i class="bi bi-pencil-square"></i> Edit Dr. {{ doctor.name }}
+                    {% else %}<i class="bi bi-person-plus"></i> Add Doctor{% endif %}
+                </h3>
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label">Name</label>
+                        {{ form.name }}
+                        <div class="text-danger small">{{ form.name.errors }}</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Department</label>
+                        {{ form.department }}
+                        <div class="text-danger small">{{ form.department.errors }}</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Specialization</label>
+                        {{ form.specialization }}
+                        <div class="text-danger small">{{ form.specialization.errors }}</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Consultation Fee (₹)</label>
+                        {{ form.consultation_fee }}
+                        <div class="text-danger small">{{ form.consultation_fee.errors }}</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Available Days <span class="text-muted">(display only — set actual hours after saving)</span></label>
+                        {{ form.available_days }}
+                        <div class="text-danger small">{{ form.available_days.errors }}</div>
+                    </div>
+                    <div class="form-check mb-4">
+                        {{ form.is_active }}
+                        <label class="form-check-label">Active (visible to patients)</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">
+                        {% if is_edit %}Save Changes{% else %}Add Doctor &amp; Set Working Hours{% endif %}
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
